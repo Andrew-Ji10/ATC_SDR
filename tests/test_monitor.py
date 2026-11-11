@@ -108,3 +108,20 @@ def test_bay_survey_with_window_rotation(tmp_path, monkeypatch):
     assert len(lengths) == 1
     assert abs(max(lengths) / A.AUDIO_RATE - 19) < 1.5
     assert "3 of 43 channels had traffic" in open(out / "summary.txt").read()
+
+
+def test_atc_listen_reports_the_liveatc_slots_a_run_covers():
+    import importlib.util
+    from datetime import datetime, timezone
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location(
+        "atc_listen", Path(__file__).resolve().parents[1] / "radio" / "atc_listen.py")
+    L = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(L)
+    t = datetime(2026, 11, 10, 18, 30, 4, tzinfo=timezone.utc).timestamp()
+    assert L.liveatc_slots(t, t + 1800) == [("Nov-10-2026-1830Z", pytest.approx(29.93, abs=0.01)),
+                                            ("Nov-10-2026-1900Z", pytest.approx(0.07, abs=0.01))]
+    assert [n for n, _ in L.liveatc_slots(t - 4, t + 1796)] == ["Nov-10-2026-1830Z"]
+    lines = L.run_times(t, t + 1800)
+    assert lines[0].startswith("start:    2026-11-10T18:30:04.000Z")
+    assert "<FEED>-Nov-10-2026-1830Z.mp3" in lines[2] and "more than one" in lines[2]

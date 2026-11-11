@@ -65,6 +65,37 @@ def utc(t, ms=True, files=False):
     return s + (f".{d.microsecond // 1000:03d}" if ms else "") + "Z"
 
 
+LIVEATC_SLOT_S = 1800        # LiveATC archives each feed in 30-minute files, from :00 and :30 UTC
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def liveatc_slots(start, end):
+    """The LiveATC archive slots a run from `start` to `end` (unix times) overlaps,
+    as [(slot name as in LiveATC's file names, e.g. 'Nov-10-2026-1830Z', minutes
+    of the run in it)]."""
+    out = []
+    t = start - start % LIVEATC_SLOT_S
+    while t < end:
+        d = datetime.fromtimestamp(t, timezone.utc)
+        name = f"{MONTHS[d.month - 1]}-{d.day:02d}-{d.year}-{d.hour:02d}{d.minute:02d}Z"
+        out.append((name, (min(end, t + LIVEATC_SLOT_S) - max(start, t)) / 60))
+        t += LIVEATC_SLOT_S
+    return out
+
+
+def run_times(start, end):
+    """Summary lines: when the run started and stopped (UTC and local), and the
+    LiveATC slots to compare it with."""
+    def both(t):
+        local = datetime.fromtimestamp(t).astimezone()
+        return f"{utc(t)}  ({local:%Y-%m-%d %H:%M:%S %Z} local)"
+    slots = liveatc_slots(start, end)
+    return [f"start:    {both(start)}",
+            f"stop:     {both(end)}",
+            "LiveATC:  " + ", ".join(f"<FEED>-{n}.mp3 ({m:.1f} min of this run)" for n, m in slots)
+            + ("" if len(slots) == 1 else "  -- the run spans more than one 30-min archive slot")]
+
+
 def temp_c():
     try:
         return int(Path("/sys/class/thermal/thermal_zone0/temp").read_text()) / 1000
@@ -329,10 +360,11 @@ def main():
             stats["busy"] += time.perf_counter() - t
     except KeyboardInterrupt:
         pass
+    ended = time.time()
     stop.set()
     for tx in rx.finish():
         handle(tx)
-    elapsed = time.time() - started
+    elapsed = ended - started
     radio.close()
     clip_q.put(None)
     clips = None
@@ -355,6 +387,7 @@ def main():
     hours = elapsed / 3600
     lines = [f"ATC listen test {utc(started, ms=False)}, {elapsed / 60:.1f} min, {rate / 1e6:g} MSPS, "
              f"{len(freqs)} channels, radio {uri}",
+             *run_times(started, ended),
              f"uptime:   {100 * up_seconds[0] / max(seconds[0], 1):.2f}% of {seconds[0]} s fully received "
              f"and kept up with",
              f"stream:   {100 * stats['received'] / (rate * elapsed):.2f}% of the samples received; "
