@@ -387,6 +387,8 @@ def main():
     hours = elapsed / 3600
     lines = [f"ATC listen test {utc(started, ms=False)}, {elapsed / 60:.1f} min, {rate / 1e6:g} MSPS, "
              f"{len(freqs)} channels, radio {uri}",
+             f"settings: gain {args.gain} dB" + (" (AGC)" if args.gain in pluto.GAIN_MODES else "")
+             + f", squelch threshold {args.threshold:g} dB, area {args.area}",
              *run_times(started, ended),
              f"uptime:   {100 * up_seconds[0] / max(seconds[0], 1):.2f}% of {seconds[0]} s fully received "
              f"and kept up with",
