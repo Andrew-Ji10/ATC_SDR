@@ -83,6 +83,10 @@ first run. For RTL-SDR, HackRF or Airspy with the GNU Radio tools, also run
 
 ### Install (Raspberry Pi)
 
+Starting from a blank SD card? [pi/SETUP.md](pi/SETUP.md) walks through the whole build:
+flashing the OS, wiring (with a diagram), Raspberry Pi Connect, setup, checks and a
+multi-day collection. The short version:
+
 On Raspberry Pi OS (64-bit; a Pi 4 or 5), copy or clone this repository. The Pi talks
 to the Pluto over **Ethernet**. First give the Pluto a fixed address: plug it into any
 computer over USB, set `ipaddr_eth` and `netmask_eth` under `[NETWORK]` in `config.txt`

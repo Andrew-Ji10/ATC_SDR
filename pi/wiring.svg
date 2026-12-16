@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <title>ATC_SDR listening station wiring</title>
+  <style>
+    .box   { fill: #ffffff; stroke: #333; stroke-width: 2; }
+    .pi    { fill: #e8f5e9; stroke: #2e7d32; stroke-width: 2; }
+    .radio { fill: #e3f2fd; stroke: #1565c0; stroke-width: 2; }
+    .cloud { fill: #f3e5f5; stroke: #6a1b9a; stroke-width: 2; }
+    .port  { fill: #fff; stroke: #555; stroke-width: 1.5; }
+    .unused{ fill: #eee; stroke: #aaa; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .title { font-size: 16px; font-weight: bold; }
+    .small { font-size: 11px; fill: #444; }
+    .eth   { stroke: #1565c0; stroke-width: 4; fill: none; }
+    .usb   { stroke: #d84315; stroke-width: 4; fill: none; }
+    .pwr   { stroke: #000;    stroke-width: 4; fill: none; }
+    .rf    { stroke: #6d4c41; stroke-width: 3; fill: none; }
+    .wifi  { stroke: #6a1b9a; stroke-width: 2.5; fill: none; stroke-dasharray: 7 5; }
+    .lbl-eth { fill: #1565c0; font-weight: bold; }
+    .lbl-usb { fill: #d84315; font-weight: bold; }
+    .lbl-wifi{ fill: #6a1b9a; font-weight: bold; }
+  </style>
+  <rect x="0" y="0" width="960" height="600" fill="#fafafa"/>
+
+  <!-- Wall + PSU -->
+  <rect class="box" x="30" y="420" width="150" height="70" rx="8"/>
+  <text class="title" x="105" y="448" text-anchor="middle">Official 27 W</text>
+  <text class="title" x="105" y="468" text-anchor="middle">USB-C PSU</text>
+  <text class="small" x="105" y="484" text-anchor="middle">5.1 V / 5 A (wall outlet)</text>
+
+  <!-- Raspberry Pi 5 -->
+  <rect class="pi" x="220" y="250" width="270" height="250" rx="10"/>
+  <text class="title" x="355" y="278" text-anchor="middle">Raspberry Pi 5</text>
+  <text class="small" x="355" y="295" text-anchor="middle">+ active cooler, 64 GB+ microSD</text>
+  <text class="small" x="355" y="310" text-anchor="middle">Raspberry Pi OS (64-bit) Desktop, Trixie</text>
+  <!-- Pi ports -->
+  <rect class="port" x="232" y="450" width="66" height="30" rx="3"/>
+  <text class="small" x="265" y="469" text-anchor="middle">USB-C pwr</text>
+  <rect class="port" x="412" y="330" width="70" height="34" rx="3"/>
+  <text class="small" x="447" y="351" text-anchor="middle">Ethernet</text>
+  <rect class="port" x="412" y="380" width="70" height="30" rx="3"/>
+  <text class="small" x="447" y="395" text-anchor="middle">USB 2.0</text>
+  <text class="small" x="447" y="406" text-anchor="middle">(black)</text>
+  <rect class="unused" x="412" y="420" width="70" height="30" rx="3"/>
+  <text class="small" x="447" y="435" text-anchor="middle">USB 3.0</text>
+  <text class="small" x="447" y="446" text-anchor="middle">(blue) empty</text>
+  <text class="small" x="235" y="345">eth0 = 192.168.3.1/24</text>
+  <text class="small" x="235" y="360">(static, no gateway)</text>
+  <text class="small" x="235" y="385">wlan0 = DHCP</text>
+  <text class="small" x="235" y="400">(internet, Pi Connect)</text>
+
+  <!-- PSU to Pi -->
+  <path class="pwr" d="M180 465 L232 465"/>
+
+  <!-- Radio -->
+  <rect class="radio" x="680" y="250" width="260" height="250" rx="10"/>
+  <text class="title" x="790" y="278" text-anchor="middle">Pluto clone</text>
+  <text class="small" x="810" y="295" text-anchor="middle">Zynq 7020 + AD9361 (HamGeek-style)</text>
+  <text class="small" x="810" y="310" text-anchor="middle">ipaddr_eth = 192.168.3.2 / 255.255.255.0</text>
+  <rect class="port" x="688" y="330" width="70" height="34" rx="3"/>
+  <text class="small" x="723" y="351" text-anchor="middle">RJ45 GbE</text>
+  <rect class="port" x="688" y="380" width="70" height="30" rx="3"/>
+  <text class="small" x="723" y="395" text-anchor="middle">USB 2.0</text>
+  <text class="small" x="723" y="406" text-anchor="middle">Type-C</text>
+  <rect class="unused" x="688" y="420" width="70" height="30" rx="3"/>
+  <text class="small" x="723" y="435" text-anchor="middle">UART+JTAG</text>
+  <text class="small" x="723" y="446" text-anchor="middle">empty</text>
+  <rect class="port" x="884" y="250" width="44" height="26" rx="3"/>
+  <text class="small" x="906" y="267" text-anchor="middle">RX1</text>
+  <rect class="unused" x="820" y="470" width="44" height="22" rx="3"/>
+  <text class="small" x="842" y="485" text-anchor="middle">TX</text>
+  <text class="small" x="872" y="485" >unused</text>
+
+  <!-- Ethernet cable -->
+  <path class="eth" d="M482 347 L688 347"/>
+  <text class="lbl-eth" x="585" y="335" text-anchor="middle">Cat 6 Ethernet</text>
+  <text class="small" x="585" y="366" text-anchor="middle">data: 20 MSPS IQ (iqstream)</text>
+
+  <!-- USB power cable with ferrite -->
+  <path class="usb" d="M482 395 L688 395"/>
+  <rect x="645" y="384" width="26" height="22" rx="5" fill="#424242"/>
+  <text class="small" x="658" y="420" text-anchor="middle">ferrite</text>
+  <text class="lbl-usb" x="585" y="448" text-anchor="middle">Ferrite USB-A to USB-C</text>
+  <text class="small" x="585" y="463" text-anchor="middle">power for the radio</text>
+  <text class="small" x="585" y="477" text-anchor="middle">ferrite at the RADIO end</text>
+
+  <!-- Antenna -->
+  <path class="rf" d="M906 250 L906 120"/>
+  <path class="rf" d="M906 120 L906 60" stroke-width="5"/>
+  <circle cx="906" cy="58" r="4" fill="#6d4c41"/>
+  <text class="title" x="880" y="80" text-anchor="end">Airband antenna</text>
+  <text class="small" x="880" y="97" text-anchor="end">vertical quarter-wave, ~60 cm (24 in)</text>
+  <text class="small" x="880" y="112" text-anchor="end">outdoors / at a window, away from the Pi</text>
+  <text class="small" x="840" y="190">SMA coax</text>
+
+  <!-- Wi-Fi / cloud -->
+  <ellipse class="cloud" cx="355" cy="90" rx="150" ry="52"/>
+  <text class="title" x="355" y="82" text-anchor="middle">Wi-Fi + internet</text>
+  <text class="small" x="355" y="100" text-anchor="middle">connect.raspberrypi.com</text>
+  <text class="small" x="355" y="114" text-anchor="middle">(Raspberry Pi Connect relay)</text>
+  <path class="wifi" d="M355 250 L355 142"/>
+  <text class="lbl-wifi" x="365" y="205">Wi-Fi (wlan0)</text>
+
+  <rect class="box" x="30" y="60" width="150" height="70" rx="8"/>
+  <text class="title" x="105" y="90" text-anchor="middle">Your laptop</text>
+  <text class="small" x="105" y="108" text-anchor="middle">any browser: remote</text>
+  <text class="small" x="105" y="122" text-anchor="middle">shell + screen sharing</text>
+  <path class="wifi" d="M180 95 L205 95"/>
+
+  <!-- Legend -->
+  <g transform="translate(30,535)">
+    <line class="pwr" x1="0" y1="10" x2="34" y2="10"/><text x="42" y="14">Pi power</text>
+    <line class="usb" x1="130" y1="10" x2="164" y2="10"/><text x="172" y="14">radio power (USB, ferrite)</text>
+    <line class="eth" x1="370" y1="10" x2="404" y2="10"/><text x="412" y="14">sample data (Ethernet)</text>
+    <line class="rf" x1="590" y1="10" x2="624" y2="10"/><text x="632" y="14">RF coax</text>
+    <line class="wifi" x1="710" y1="10" x2="744" y2="10"/><text x="752" y="14">Wi-Fi / internet</text>
+    <rect class="unused" x="0" y="28" width="34" height="16" rx="3"/><text x="42" y="41">leave empty</text>
+  </g>
+</svg>
